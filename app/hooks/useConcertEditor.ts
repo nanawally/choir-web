@@ -4,7 +4,7 @@ import {
   getHiddenChorists,
   listConcertChorists,
   listConcertSongs,
-  listFormations,
+  listFormationsWithPlacements,
   listSongFormations,
   listSongs,
   loadFormation,
@@ -112,26 +112,23 @@ export function useConcertEditor(concertId: string) {
   }, [concertId]);
 
   useEffect(() => {
-    listFormations(concertId).then(setFormations);
-  }, [concertId]);
-
-  // Preload formation details into cache so navigation is instant
-  useEffect(() => {
-    formations.forEach((f) => {
-      if (formationCacheRef.current.has(f.id)) return;
-      loadFormation(f.id).then((d) => {
-        if (!d) return;
-        formationCacheRef.current.set(f.id, {
-          placements: d.placements.map((p: Placement) => ({ choristId: p.choristId, gridX: p.gridX, gridY: p.gridY })),
+    listFormationsWithPlacements(concertId).then((details: {
+      id: string; name: string; placements: Placement[];
+      rowSizes: string; ghostChorists?: { id: string; firstName: string; lastName: string }[];
+    }[]) => {
+      setFormations(details.map((d) => ({ id: d.id, name: d.name, sortOrder: 0 })));
+      details.forEach((d) => {
+        formationCacheRef.current.set(d.id, {
+          placements: d.placements.map((p) => ({ choristId: p.choristId, gridX: p.gridX, gridY: p.gridY })),
           rowSizes: JSON.parse(d.rowSizes || "[]"),
           name: d.name,
-          ghostChorists: (d.ghostChorists || []).map((g: { id: string; firstName: string; lastName: string }) => ({
+          ghostChorists: (d.ghostChorists || []).map((g) => ({
             id: g.id, firstName: g.firstName, lastName: g.lastName, isGhost: true as const,
           })),
         });
       });
     });
-  }, [formations]);
+  }, [concertId]);
 
   // Fetch formation links for all songs so tags are always visible
   useEffect(() => {
@@ -235,9 +232,11 @@ export function useConcertEditor(concertId: string) {
     const isLinkedToCurrent = activeFormationId != null && songFormationIds.has(activeFormationId);
     if (isLinkedToCurrent) await history.saveImmediately();
     setActiveConcertSongId(concertSongId);
-    const hidden = await getHiddenChorists(concertSongId);
+    const [hidden, formationIds] = await Promise.all([
+      getHiddenChorists(concertSongId),
+      listSongFormations(concertSongId),
+    ]);
     setHiddenIds(new Set(hidden));
-    const formationIds = await listSongFormations(concertSongId);
     setSongFormationIds(new Set(formationIds));
 
     if (formationIds.length > 0) {

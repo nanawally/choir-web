@@ -56,6 +56,9 @@ export default function ConcertsPage() {
   type SongbookModal = { concert: Concert; name: string; date: string; copyImage: boolean };
   const [songbookModal, setSongbookModal] = useState<SongbookModal | null>(null);
 
+  // Preload konva bundle so the concert editor opens faster
+  useEffect(() => { import("konva"); }, []);
+
   useEffect(() => {
     listConcerts()
       .then((data: Concert[]) => fetchAuthImages(data, getConcertImageUrl))

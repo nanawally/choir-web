@@ -1,7 +1,19 @@
 "use client";
 
 import { use, useCallback, useEffect, useRef, useState } from "react";
-import GridCanvas from "../../../components/concert/GridCanvas";
+import dynamic from "next/dynamic";
+
+const GridCanvas = dynamic(
+  () => import("../../../components/concert/GridCanvas"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex-1 flex items-center justify-center">
+        <LoadingSpinner />
+      </div>
+    ),
+  },
+);
 import RosterPanel from "../../../components/concert/RosterPanel";
 import VoiceGroupPanel from "../../../components/concert/VoiceGroupPanel";
 import Link from "next/link";

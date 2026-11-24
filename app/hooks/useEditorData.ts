@@ -12,11 +12,13 @@ export function useEditorData() {
   const [highlightPartId, setHighlightPartId] = useState<string | null>(null);
 
   useEffect(() => {
-    apiFetch("/chorists").then((res) => res.json()).then(setChorists);
-  }, []);
-
-  useEffect(() => {
-    listVoiceGroups().then(setVoiceGroups);
+    Promise.all([
+      apiFetch("/chorists").then((res) => res.json()),
+      listVoiceGroups(),
+    ]).then(([c, vg]) => {
+      setChorists(c);
+      setVoiceGroups(vg);
+    });
   }, []);
 
   useEffect(() => {

@@ -26,6 +26,9 @@ export default function BaseFormationsPage() {
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
 
+  // Preload konva bundle so the formation editor opens faster
+  useEffect(() => { import("konva"); }, []);
+
   useEffect(() => {
     listBaseFormations()
       .then(setFormations)

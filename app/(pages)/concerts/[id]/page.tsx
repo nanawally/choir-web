@@ -2,7 +2,20 @@
 
 import { use, useCallback, useEffect, useRef, useState } from "react";
 import { useConcertEditor } from "../../../hooks/useConcertEditor";
-import GridCanvas from "../../../components/concert/GridCanvas";
+import dynamic from "next/dynamic";
+import LoadingSpinner from "../../../components/LoadingSpinner";
+
+const GridCanvas = dynamic(
+  () => import("../../../components/concert/GridCanvas"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex-1 flex items-center justify-center">
+        <LoadingSpinner />
+      </div>
+    ),
+  },
+);
 import RosterPanel from "../../../components/concert/RosterPanel";
 import RosterModal from "../../../components/concert/RosterModal";
 import FormationBar from "../../../components/concert/FormationBar";
@@ -23,7 +36,6 @@ import { useTranslation } from "../../../lib/LanguageContext";
 import { usePermissions } from "../../../lib/usePermissions";
 import NotFound from "../../../components/NotFound";
 import AccessDenied from "../../../components/AccessDenied";
-import LoadingSpinner from "../../../components/LoadingSpinner";
 
 const DRAWER_WIDTH = 288; // w-72 = 18rem = 288px
 

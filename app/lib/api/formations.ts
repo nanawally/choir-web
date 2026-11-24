@@ -7,6 +7,11 @@ export async function listFormations(concertId: string) {
   return res.ok ? res.json() : [];
 }
 
+export async function listFormationsWithPlacements(concertId: string) {
+  const res = await apiFetch(`/concerts/${concertId}/formations?include=placements`);
+  return res.ok ? res.json() : [];
+}
+
 export async function createFormation(concertId: string, name: string) {
   const res = await apiFetch(`/concerts/${concertId}/formations`, {
     method: "POST",

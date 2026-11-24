@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loadFormation, renameFormation, updateRowSizes } from "../lib/api";
 import { CELL_SIZE, GRID_WIDTH, GRID_HEIGHT } from "../lib/editorTypes";
 import type { Placement } from "../lib/editorTypes";
@@ -19,12 +19,14 @@ export function useBaseFormationEditor(formationId: string) {
   const [showFormationControls, setShowFormationControls] = useState(false);
   const [showVoiceGroups, setShowVoiceGroups] = useState(false);
 
+  const [rawPlacements, setRawPlacements] = useState<Placement[] | null>(null);
+
   useEffect(() => {
     loadFormation(formationId).then((d) => {
       if (d) {
         setFormationName(d.name);
         setRowSizes(JSON.parse(d.rowSizes || "[]"));
-        history.syncPlacements(
+        setRawPlacements(
           d.placements.map((p: Placement) => ({ choristId: p.choristId, gridX: p.gridX, gridY: p.gridY })),
         );
       } else {
@@ -32,6 +34,15 @@ export function useBaseFormationEditor(formationId: string) {
       }
     });
   }, [formationId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Filter out archived/deleted chorists once both formation and chorist data are loaded
+  const syncedRef = useRef(false);
+  useEffect(() => {
+    if (syncedRef.current || !rawPlacements || data.chorists.length === 0) return;
+    syncedRef.current = true;
+    const activeIds = new Set(data.chorists.map((c) => c.id));
+    history.syncPlacements(rawPlacements.filter((p) => activeIds.has(p.choristId)));
+  }, [rawPlacements, data.chorists]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function handlePlace(choristId: string) {
     const occupied = new Set(history.placements.map((p) => `${p.gridX},${p.gridY}`));
