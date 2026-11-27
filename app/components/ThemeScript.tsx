@@ -6,7 +6,7 @@ export default function ThemeScript() {
       suppressHydrationWarning
       type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
       dangerouslySetInnerHTML={{
-        __html: `(function(){var t=localStorage.getItem('melisma-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark')}})()`,
+        __html: `(function(){try{var t=localStorage.getItem('melisma-theme');var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);alert('THEME DEBUG: stored='+t+' isDark='+d+' attr='+document.documentElement.getAttribute('data-theme'));if(d){document.documentElement.setAttribute('data-theme','dark')}}catch(e){alert('THEME ERROR: '+e.message)}})()`,
       }}
     />
   );
