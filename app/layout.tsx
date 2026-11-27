@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Work_Sans, Montserrat, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { LanguageProvider } from "./lib/LanguageContext";
+import ThemeScript from "./components/ThemeScript";
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -51,13 +51,7 @@ export default function RootLayout({
       className={`${workSans.variable} ${montserrat.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var t=localStorage.getItem('melisma-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark')}})()`,
-          }}
-        />
+        <ThemeScript />
       </head>
       <body className="min-h-full flex flex-col">
         <LanguageProvider>{children}</LanguageProvider>
