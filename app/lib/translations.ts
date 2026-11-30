@@ -441,6 +441,22 @@ const translations = {
     en: "No sheet configured.",
     sv: "Inget ark konfigurerat.",
   },
+  "termPlan.newPlan": { en: "New Plan", sv: "Ny plan" },
+  "termPlan.planName": { en: "Plan name", sv: "Plannamn" },
+  "termPlan.deletePlan": { en: "Delete Plan", sv: "Ta bort plan" },
+  "termPlan.confirmDelete": {
+    en: 'Delete plan "{name}"? All sessions and focus items will be lost.',
+    sv: 'Ta bort plan "{name}"? Alla repetitioner och fokuspunkter försvinner.',
+  },
+  "termPlan.addSession": { en: "Add session", sv: "Lägg till repetition" },
+  "termPlan.addFocusItem": { en: "Add focus song", sv: "Lägg till fokussång" },
+  "termPlan.date": { en: "Date", sv: "Datum" },
+  "termPlan.eventType": { en: "Event", sv: "Händelse" },
+  "termPlan.time": { en: "Time", sv: "Tid" },
+  "termPlan.venue": { en: "Venue", sv: "Replokal" },
+  "termPlan.noPlans": { en: "No term plans yet.", sv: "Inga terminsplaner ännu." },
+  "termPlan.noSessions": { en: "No sessions in this plan yet.", sv: "Inga repetitioner i denna plan ännu." },
+  "termPlan.viewOldSheet": { en: "View old sheet", sv: "Visa gammalt ark" },
 
   // Songbooks
   "nav.songbooks": { en: "Songbooks", sv: "Sångböcker" },

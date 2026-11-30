@@ -7,3 +7,4 @@ export * from "./api/voiceGroups";
 export * from "./api/songbooks";
 export * from "./api/users";
 export * from "./api/permissions";
+export * from "./api/termPlans";
