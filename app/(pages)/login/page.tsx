@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { login } from "../../lib/api";
 import { useTranslation } from "../../lib/LanguageContext";
 
@@ -56,6 +57,9 @@ export default function LoginPage() {
         >
           {loading ? t("login.loggingIn") : t("login.logIn")}
         </button>
+        <Link href="/privacy" className="text-xs text-text-muted hover:underline text-center">
+          {t("nav.privacyPolicy")}
+        </Link>
       </form>
     </div>
   );

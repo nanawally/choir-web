@@ -253,6 +253,10 @@ export default function SettingsPage() {
                 : "dev"}
             </p>
           </div>
+
+          <Link href="/privacy" className="text-sm text-text-muted hover:underline text-center block">
+            {t("nav.privacyPolicy")}
+          </Link>
         </div>
       </div>
     </div>

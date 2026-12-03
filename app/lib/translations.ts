@@ -12,6 +12,7 @@ const translations = {
   "nav.settings": { en: "Settings", sv: "Inställningar" },
   "nav.logOut": { en: "Log out", sv: "Logga ut" },
   "nav.logIn": { en: "Log in", sv: "Logga in" },
+  "nav.privacyPolicy": { en: "Privacy Policy", sv: "Integritetspolicy" },
 
   // Home page
   "home.manageConcerts": {
