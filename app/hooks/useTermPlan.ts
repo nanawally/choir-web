@@ -80,14 +80,12 @@ export function useTermPlan() {
   }, [activePlanId]);
 
   const handleUpdateSession = useCallback(async (sessionId: string, fields: Parameters<typeof updateSession>[1]) => {
-    const ok = await updateSession(sessionId, fields);
-    if (ok) {
-      setSessions((prev) =>
-        prev.map((s) =>
-          s.session.id === sessionId ? { ...s, session: { ...s.session, ...fields } } : s,
-        ),
-      );
-    }
+    setSessions((prev) =>
+      prev.map((s) =>
+        s.session.id === sessionId ? { ...s, session: { ...s.session, ...fields } } : s,
+      ),
+    );
+    await updateSession(sessionId, fields);
   }, []);
 
   const handleDeleteSession = useCallback(async (sessionId: string) => {

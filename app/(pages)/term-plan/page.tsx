@@ -47,7 +47,7 @@ export default function TermPlanPage() {
   return (
     <div className="flex min-h-screen">
       <NavSidebar />
-      <div className="flex-1 flex flex-col pt-4 pb-8 md:pt-8 px-4 md:px-[5.56vw]">
+      <div className="flex-1 min-w-0 flex flex-col pt-4 pb-8 md:pt-8 px-4 md:px-[5.56vw]">
         {!loaded ? (
           <div className="flex-1 flex items-center justify-center"><LoadingSpinner /></div>
         ) : !canView("term_plan") ? (
@@ -239,13 +239,14 @@ function DesktopTable({ tp, canEdit }: { tp: TpHook; canEdit: boolean }) {
   const colCount = tp.maxFocusItems;
 
   return (
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
     <div className="overflow-x-auto border border-border rounded-lg">
       <table className="w-full text-sm">
         <thead>
           <tr className="bg-surface-alt text-left">
             {canEdit && <th className="px-2 py-2 w-8" />}
-            <th className="px-2 py-2 sticky left-0 bg-surface-alt-solid z-10 w-12">Nr</th>
-            <th className="px-2 py-2 sticky left-12 bg-surface-alt-solid z-10 w-28">{t("termPlan.date")}</th>
+            <th className="px-2 py-2 sticky left-0 z-10 w-12 bg-surface-alt-solid">Nr</th>
+            <th className="px-2 py-2 sticky left-12 z-10 w-28 bg-surface-alt-solid">{t("termPlan.date")}</th>
             <th className="px-2 py-2 w-28">{t("termPlan.eventType")}</th>
             <th className="px-2 py-2 w-24">{t("termPlan.time")}</th>
             <th className="px-2 py-2 w-28">{t("termPlan.venue")}</th>
@@ -258,7 +259,6 @@ function DesktopTable({ tp, canEdit }: { tp: TpHook; canEdit: boolean }) {
                       className="text-danger hover:text-danger-hover ml-1"
                       title={t("common.delete")}
                       onClick={() => {
-                        // Delete all focus items at this sortOrder across sessions
                         tp.sessions.forEach((s) => {
                           const fi = s.focusItems[i];
                           if (fi) tp.handleDeleteFocusItem(fi.id);
@@ -271,25 +271,24 @@ function DesktopTable({ tp, canEdit }: { tp: TpHook; canEdit: boolean }) {
                 </div>
               </th>
             ))}
+            {canEdit && <th className="px-2 py-2 w-10 text-center text-text-subtle text-xs">+</th>}
             {canEdit && <th className="px-2 py-2 w-8" />}
           </tr>
         </thead>
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={tp.sessions.map((s) => s.session.id)} strategy={verticalListSortingStrategy}>
-            <tbody>
-              {tp.sessions.map((s, idx) => (
-                <SessionRow
-                  key={s.session.id}
-                  sw={s}
-                  index={idx}
-                  tp={tp}
-                  canEdit={canEdit}
-                  colCount={colCount}
-                />
-              ))}
-            </tbody>
-          </SortableContext>
-        </DndContext>
+        <SortableContext items={tp.sessions.map((s) => s.session.id)} strategy={verticalListSortingStrategy}>
+          <tbody>
+            {tp.sessions.map((s, idx) => (
+              <SessionRow
+                key={s.session.id}
+                sw={s}
+                index={idx}
+                tp={tp}
+                canEdit={canEdit}
+                colCount={colCount}
+              />
+            ))}
+          </tbody>
+        </SortableContext>
       </table>
       {tp.sessions.length === 0 && (
         <p className="text-text-muted text-sm text-center py-6">{t("termPlan.noSessions")}</p>
@@ -302,6 +301,7 @@ function DesktopTable({ tp, canEdit }: { tp: TpHook; canEdit: boolean }) {
         </div>
       )}
     </div>
+    </DndContext>
   );
 }
 
@@ -322,8 +322,8 @@ function SessionRow({ sw, index, tp, canEdit, colCount }: { sw: SessionWithFocus
           <GripVertical size={16} className="text-text-subtle cursor-grab" />
         </td>
       )}
-      <td className="px-2 py-2 sticky left-0 bg-surface z-10 font-mono text-text-muted">{index + 1}</td>
-      <td className="px-2 py-2 sticky left-12 bg-surface z-10">
+      <td className="px-2 py-2 sticky left-0 z-10 bg-background font-mono text-text-muted">{index + 1}</td>
+      <td className="px-2 py-2 sticky left-12 z-10 bg-background">
         <InlineEditCell value={s.date} onSave={(v) => tp.handleUpdateSession(s.id, { date: v || null })} canEdit={canEdit} inputType="date" />
       </td>
       <td className="px-2 py-2">
@@ -376,6 +376,16 @@ function SessionRow({ sw, index, tp, canEdit, colCount }: { sw: SessionWithFocus
           </td>
         );
       })}
+      {canEdit && (
+        <td className="px-2 py-2 border-l border-border">
+          <button
+            onClick={() => tp.handleCreateFocusItem(s.id)}
+            className="text-text-subtle hover:text-primary text-sm"
+          >
+            <Plus size={14} />
+          </button>
+        </td>
+      )}
       {canEdit && (
         <td className="px-1 py-2">
           <button onClick={() => tp.handleDeleteSession(s.id)} className="text-danger hover:text-danger-hover">
