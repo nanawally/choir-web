@@ -243,6 +243,16 @@ export default function SettingsPage() {
               ))}
             </div>
           </div>
+
+          {/* Version */}
+          <div className="border border-border rounded-lg p-4">
+            <p className="text-sm font-medium text-text-muted mb-1">{t("settings.version")}</p>
+            <p className="text-xs font-mono text-text-muted">
+              {process.env.NEXT_PUBLIC_GIT_SHA
+                ? process.env.NEXT_PUBLIC_GIT_SHA.slice(0, 7)
+                : "dev"}
+            </p>
+          </div>
         </div>
       </div>
     </div>

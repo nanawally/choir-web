@@ -493,6 +493,7 @@ const translations = {
   "settings.themeSystem": { en: "System", sv: "System" },
   "settings.themeLight": { en: "Light", sv: "Ljust" },
   "settings.themeDark": { en: "Dark", sv: "Mörkt" },
+  "settings.version": { en: "Version", sv: "Version" },
   "settings.users": { en: "Users", sv: "Användare" },
   "settings.usersTitle": { en: "User management", sv: "Hantera användare" },
   "settings.createUser": { en: "Create user", sv: "Skapa användare" },
