@@ -37,19 +37,19 @@ export default function TermPlanPage() {
     <div className="flex min-h-screen">
       <NavSidebar />
       <div className="flex-1 flex flex-col pt-4 pb-8 md:pt-8 px-4 md:px-[5.56vw]">
-        <div className="flex items-center mb-6">
-          <h1 className="text-2xl md:text-4xl font-bold flex-1 text-center">
-            {t("termPlan.title")}
-          </h1>
-          {SHEET_URL && (
+        <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-6 text-center">
+          {t("termPlan.title")}
+        </h1>
+        {SHEET_URL && (
+          <div className="flex justify-center md:justify-end mb-2 md:-mt-5">
             <button
               onClick={handleCopyUrl}
-              className="text-sm text-text-muted hover:text-text-primary transition-colors shrink-0"
+              className="text-sm text-text-muted hover:text-text-primary transition-colors"
             >
               {copied ? t("home.copiedSheetUrl") : t("home.copySheetUrl")}
             </button>
-          )}
-        </div>
+          </div>
+        )}
         {!loaded ? (
           <div className="flex-1 flex items-center justify-center"><LoadingSpinner /></div>
         ) : !canView("term_plan") ? (
