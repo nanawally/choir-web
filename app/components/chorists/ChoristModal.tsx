@@ -386,7 +386,7 @@ export default function ChoristModal({
 
         <div className="flex items-center justify-between">
           <div className="flex gap-3">
-            {mode === "view" && canDeletePerm("chorists") && (
+            {mode === "view" && canEditPerm("chorists_archived") && (
               <button
                 onClick={handleArchive}
                 className="text-sm text-danger hover:text-danger-hover"

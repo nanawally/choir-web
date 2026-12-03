@@ -23,6 +23,7 @@ import { listUsers, type User } from "../../../lib/api";
 const FEATURE_ITEMS = [
   { feature: "chorists", isChild: false },
   { feature: "chorists_notes", isChild: true },
+  { feature: "chorists_archived", isChild: true },
   { feature: "voice_groups", isChild: false },
   { feature: "songs", isChild: false },
   { feature: "songbooks", isChild: false },
@@ -143,6 +144,7 @@ export default function PermissionsPage() {
     const map: Record<string, string> = {
       chorists: t("permissions.feature.chorists"),
       chorists_notes: t("permissions.feature.choristsNotes"),
+      chorists_archived: t("permissions.feature.choristsArchived"),
       voice_groups: t("permissions.feature.voiceGroups"),
       songs: t("permissions.feature.songs"),
       songbooks: t("permissions.feature.songbooks"),

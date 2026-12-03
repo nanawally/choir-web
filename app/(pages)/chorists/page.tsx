@@ -141,12 +141,14 @@ export default function RosterPage() {
               >
                 <Download size={16} />
               </button>
-              <button
-                onClick={openArchivedModal}
-                className="px-3 py-2 border border-border rounded text-sm text-muted hover:bg-hover-bg"
-              >
-                {t("chorists.archived")}
-              </button>
+              {canView("chorists_archived") && (
+                <button
+                  onClick={openArchivedModal}
+                  className="px-3 py-2 border border-border rounded text-sm text-muted hover:bg-hover-bg"
+                >
+                  {t("chorists.archived")}
+                </button>
+              )}
               {canEdit("chorists") && (
                 <button
                   onClick={() => setModal({ mode: "add" })}
@@ -220,7 +222,7 @@ export default function RosterPage() {
         )}
 
         {archivedOpen && (
-          <Modal className="bg-surface rounded-lg shadow-lg p-6 w-full max-w-3xl max-h-[80vh] overflow-y-auto">
+          <Modal className="bg-background rounded-lg shadow-lg p-6 w-full max-w-3xl max-h-[80vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold">
                   {t("chorists.archived")}
@@ -244,7 +246,7 @@ export default function RosterPage() {
                   fourPartGroup={fourPartGroup}
                   otherStandardGroups={otherStandardGroups}
                   getPartForChorist={getPartForChorist}
-                  actionColumn={canEdit("chorists") ? (chorist) => (
+                  actionColumn={canEdit("chorists_archived") ? (chorist) => (
                     <Td compact className="text-center">
                       <button
                         onClick={() => handleUnarchive(chorist.id)}

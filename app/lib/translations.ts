@@ -548,6 +548,7 @@ const translations = {
   "permissions.confirmDeleteGroup": { en: "Delete group {name}?", sv: "Ta bort grupp {name}?" },
   "permissions.feature.chorists": { en: "Chorists", sv: "Korister" },
   "permissions.feature.choristsNotes": { en: "Chorist notes", sv: "Koristanteckningar" },
+  "permissions.feature.choristsArchived": { en: "Archived chorists", sv: "Arkiverade korister" },
   "permissions.feature.voiceGroups": { en: "Voice groups", sv: "Stämdelningar" },
   "permissions.feature.songs": { en: "Songs", sv: "Stycken" },
   "permissions.feature.songbooks": { en: "Songbooks", sv: "Sångböcker" },
