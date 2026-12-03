@@ -10,12 +10,14 @@ import LoadingSpinner from "../../components/LoadingSpinner";
 import AccessDenied from "../../components/AccessDenied";
 
 const SHEET_ID = process.env.NEXT_PUBLIC_KRYSSLISTAN_SHEET_ID;
+const SHEET_URL = SHEET_ID ? `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit` : null;
 
 export default function KrysslistanPage() {
   const { t } = useTranslation();
   const router = useRouter();
   const [hasToken] = useState(() => !!getToken());
   const { canView, loaded } = usePermissions();
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!hasToken) router.push("/login");
@@ -23,13 +25,31 @@ export default function KrysslistanPage() {
 
   if (!hasToken) return null;
 
+  function handleCopyUrl() {
+    if (!SHEET_URL) return;
+    navigator.clipboard.writeText(SHEET_URL).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
   return (
     <div className="flex min-h-screen">
       <NavSidebar />
       <div className="flex-1 flex flex-col pt-4 pb-8 md:pt-8 px-4 md:px-[5.56vw]">
-        <h1 className="text-2xl md:text-4xl font-bold mb-6 text-center">
-          {t("krysslistan.title")}
-        </h1>
+        <div className="flex items-center mb-6">
+          <h1 className="text-2xl md:text-4xl font-bold flex-1 text-center">
+            {t("krysslistan.title")}
+          </h1>
+          {SHEET_URL && (
+            <button
+              onClick={handleCopyUrl}
+              className="text-sm text-text-muted hover:text-text-primary transition-colors shrink-0"
+            >
+              {copied ? t("home.copiedSheetUrl") : t("home.copySheetUrl")}
+            </button>
+          )}
+        </div>
         {!loaded ? (
           <div className="flex-1 flex items-center justify-center"><LoadingSpinner /></div>
         ) : !canView("krysslistan") ? (

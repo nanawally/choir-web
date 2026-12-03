@@ -90,6 +90,13 @@ export default function Home() {
             <h2 className="text-lg font-semibold">{t("nav.termPlan")}</h2>
             <p className="text-sm text-muted">{t("home.schedule")}</p>
           </Link>
+          <Link
+            href="/settings"
+            className="border border-border rounded-lg p-6 hover:bg-hover-bg text-center"
+          >
+            <h2 className="text-lg font-semibold">{t("nav.settings")}</h2>
+            <p className="text-sm text-muted">{t("home.settings")}</p>
+          </Link>
         </div>
       </main>
     </div>

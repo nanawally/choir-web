@@ -15,20 +15,20 @@ const translations = {
 
   // Home page
   "home.manageConcerts": {
-    en: "Manage concerts and formations",
-    sv: "Hantera konserter och uppställningar",
+    en: "Concerts and formations",
+    sv: "Konserter och uppställningar",
   },
   "home.manageSongs": {
-    en: "Manage your repertoire library",
-    sv: "Hantera repertoarbiblioteket",
+    en: "Your repertoire library",
+    sv: "Repertoarbiblioteket",
   },
   "home.manageChorists": {
-    en: "Manage choir members and voice assignments",
-    sv: "Hantera korister och stämindelningar",
+    en: "Choir members and voice assignments",
+    sv: "Korister och stämindelningar",
   },
   "home.manageVoiceGroups": {
-    en: "Manage voice groups and parts",
-    sv: "Hantera stämdelningar och stämmor",
+    en: "Voice groups and parts",
+    sv: "Stämdelningar och stämmor",
   },
   "home.manageBaseFormations": {
     en: "Template formations for new concerts",
@@ -36,6 +36,9 @@ const translations = {
   },
   "home.attendance": { en: "Attendance tracking", sv: "Närvarohantering" },
   "home.schedule": { en: "Semester schedule", sv: "Terminsschema" },
+  "home.settings": { en: "Preferences and permissions", sv: "Inställningar och behörigheter" },
+  "home.copySheetUrl": { en: "Copy sheet URL", sv: "Kopiera kalkylbladslänk" },
+  "home.copiedSheetUrl": { en: "Copied!", sv: "Kopierad!" },
 
   // Login
   "login.username": { en: "Username", sv: "Användarnamn" },
@@ -558,8 +561,8 @@ const translations = {
   // Errors
   "error.accessDenied": { en: "Access Denied", sv: "Åtkomst nekad" },
   "error.accessDeniedDetail": {
-    en: "You don't have permission to view this page.",
-    sv: "Du har inte behörighet att se den här sidan.",
+    en: "You don't have permission to view this page. Contact your choir's administrator for access.",
+    sv: "Du har inte behörighet att se den här sidan. Kontakta din körs administratör för åtkomst.",
   },
   "error.notFound": { en: "Not Found", sv: "Hittades inte" },
   "error.notFoundDetail": {
