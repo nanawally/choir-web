@@ -1,6 +1,6 @@
 import { apiFetch } from "../apiClient";
 
-export type Me = { username: string; role: string };
+export type Me = { username: string; role: string; email: string | null };
 
 export async function getMe(): Promise<Me | null> {
   const res = await apiFetch("/me");
@@ -15,6 +15,14 @@ export async function changePassword(oldPassword: string, newPassword: string): 
   if (res.ok) return true;
   if (res.status === 401) return "wrong_password";
   return "error";
+}
+
+export async function setEmail(email: string | null): Promise<boolean> {
+  const res = await apiFetch("/me/email", {
+    method: "PUT",
+    body: JSON.stringify({ email }),
+  });
+  return res.ok;
 }
 
 export async function deleteMyAccount(password: string): Promise<true | "wrong_password" | "error"> {

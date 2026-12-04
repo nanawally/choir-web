@@ -46,6 +46,26 @@ export async function apiFetch(path: string, options?: RequestInit) {
   return res;
 }
 
+export async function forgotPassword(email: string): Promise<boolean> {
+  const res = await fetch(`${API_URL}/auth/forgot-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+  return res.ok;
+}
+
+export async function resetPassword(token: string, newPassword: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const res = await fetch(`${API_URL}/auth/reset-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, newPassword }),
+  });
+  if (res.ok) return { ok: true };
+  const data = await res.json();
+  return { ok: false, error: data.error || "Error" };
+}
+
 export async function login(username: string, password: string): Promise<boolean> {
   const res = await fetch(`${API_URL}/login`, {
     method: "POST",

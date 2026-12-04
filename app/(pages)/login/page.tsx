@@ -57,6 +57,9 @@ export default function LoginPage() {
         >
           {loading ? t("login.loggingIn") : t("login.logIn")}
         </button>
+        <Link href="/forgot-password" className="text-xs text-text-muted hover:underline text-center">
+          {t("login.forgotPassword")}
+        </Link>
         <Link href="/privacy" className="text-xs text-text-muted hover:underline text-center">
           {t("nav.privacyPolicy")}
         </Link>

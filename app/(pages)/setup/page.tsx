@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "../../lib/apiClient";
 import { useTranslation } from "../../lib/LanguageContext";
+import { validatePassword } from "../../lib/validation";
 import LoadingSpinner from "../../components/LoadingSpinner";
 
 function SetupForm() {
@@ -39,6 +40,11 @@ function SetupForm() {
     setError("");
     if (password !== confirmPassword) {
       setError(t("setup.mismatch"));
+      return;
+    }
+    const pwError = validatePassword(password, t);
+    if (pwError) {
+      setError(pwError);
       return;
     }
     const res = await apiFetch(`/setup/${token}`, {
