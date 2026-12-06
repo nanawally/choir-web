@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 import { clearToken } from "../lib/api";
 import { useTranslation } from "../lib/LanguageContext";
 import { usePermissions } from "../lib/usePermissions";
+import { getMe } from "../lib/api/me";
 import type { TranslationKey } from "../lib/translations";
 
 const NAV_ITEMS: { href: string; labelKey: TranslationKey; feature?: string }[] = [
@@ -22,12 +23,46 @@ const NAV_ITEMS: { href: string; labelKey: TranslationKey; feature?: string }[] 
   { href: "/settings", labelKey: "nav.settings" },
 ];
 
+function getInitials(username: string): string {
+  if (username.length < 4) return username.slice(0, 2).toUpperCase();
+  return (username[0] + username[3]).toUpperCase();
+}
+
 export default function NavSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { t } = useTranslation();
-  const { canView, loaded } = usePermissions();
+  const { canView, groups, loaded } = usePermissions();
   const [open, setOpen] = useState(false);
+  const [username, setUsername] = useState<string | null>(null);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const [popoverPos, setPopoverPos] = useState<{ left: number; bottom: number } | null>(null);
+
+  useEffect(() => {
+    getMe().then((me) => { if (me) setUsername(me.username); });
+  }, []);
+
+  useEffect(() => {
+    if (popoverOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setPopoverPos({ left: rect.right + 8, bottom: window.innerHeight - rect.bottom });
+    }
+  }, [popoverOpen]);
+
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (
+        popoverRef.current && !popoverRef.current.contains(e.target as Node) &&
+        buttonRef.current && !buttonRef.current.contains(e.target as Node)
+      ) {
+        setPopoverOpen(false);
+      }
+    }
+    if (popoverOpen) document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [popoverOpen]);
 
   const visibleItems = NAV_ITEMS.filter(
     (item) => !item.feature || !loaded || canView(item.feature),
@@ -65,15 +100,43 @@ export default function NavSidebar() {
           </Link>
         ))}
       </div>
-      <button
-        onClick={() => {
-          clearToken();
-          router.push("/login");
-        }}
-        className="mt-auto text-sm text-subtle hover:text-muted text-left px-3"
-      >
-        {t("nav.logOut")}
-      </button>
+      <div className="mt-auto">
+        <button
+          ref={buttonRef}
+          onClick={() => setPopoverOpen((v) => !v)}
+          className="w-9 h-9 rounded-full bg-primary text-white text-sm font-medium flex items-center justify-center"
+        >
+          {username ? getInitials(username) : ""}
+        </button>
+      </div>
+      {popoverOpen && popoverPos && (
+        <div
+          ref={popoverRef}
+          className="fixed bg-surface border border-border rounded-lg shadow-lg p-3 min-w-[10rem] z-50"
+          style={{ left: popoverPos.left, bottom: popoverPos.bottom }}
+        >
+          {username && (
+            <p className="text-sm text-foreground font-medium">{username}</p>
+          )}
+          {groups.length > 0 && (
+            <div className="mt-1">
+              {groups.map((g) => (
+                <p key={g} className="text-sm text-primary">{g}</p>
+              ))}
+            </div>
+          )}
+          <hr className="my-2 border-border" />
+          <button
+            onClick={() => {
+              clearToken();
+              router.push("/login");
+            }}
+            className="text-sm text-subtle hover:text-muted text-left w-full"
+          >
+            {t("nav.logOut")}
+          </button>
+        </div>
+      )}
     </>
   );
 
@@ -107,7 +170,7 @@ export default function NavSidebar() {
       )}
 
       {/* Desktop sidebar */}
-      <nav className="hidden md:flex w-[16.67vw] shrink-0 border-r border-border py-8 px-4 flex-col min-h-screen overflow-hidden">
+      <nav className="hidden md:flex w-[16.67vw] shrink-0 border-r border-border py-8 px-4 flex-col h-screen sticky top-0 overflow-hidden">
         {navContent}
       </nav>
     </>

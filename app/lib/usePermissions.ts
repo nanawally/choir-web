@@ -34,5 +34,7 @@ export function usePermissions() {
     return data?.permissions[feature]?.canDelete ?? false;
   }
 
-  return { canView, canEdit, canDelete, isSuperUser, loaded: data !== null };
+  const groups = data?.groups ?? [];
+
+  return { canView, canEdit, canDelete, isSuperUser, groups, loaded: data !== null };
 }

@@ -18,6 +18,7 @@ export type PermissionGroup = {
 export type MyPermissions = {
   isSuperUser: boolean;
   permissions: Record<string, PermissionEntry>;
+  groups: string[];
 };
 
 export async function getMyPermissions(): Promise<MyPermissions | null> {
