@@ -91,6 +91,13 @@ export default function Home() {
             <p className="text-sm text-muted">{t("home.schedule")}</p>
           </Link>
           <Link
+            href="/roles"
+            className="border border-border rounded-lg p-6 hover:bg-hover-bg text-center"
+          >
+            <h2 className="text-lg font-semibold">{t("nav.roles")}</h2>
+            <p className="text-sm text-muted">{t("home.manageRoles")}</p>
+          </Link>
+          <Link
             href="/settings"
             className="border border-border rounded-lg p-6 hover:bg-hover-bg text-center"
           >

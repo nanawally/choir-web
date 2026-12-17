@@ -32,6 +32,7 @@ const FEATURE_ITEMS = [
   { feature: "base_formations", isChild: false },
   { feature: "krysslistan", isChild: false },
   { feature: "term_plan", isChild: false },
+  { feature: "roles", isChild: false },
   { feature: "permissions", isChild: false },
   { feature: "users", isChild: false },
 ] as const;
@@ -155,6 +156,7 @@ export default function PermissionsPage() {
       users: t("permissions.feature.users"),
       krysslistan: t("permissions.feature.krysslistan"),
       term_plan: t("permissions.feature.termPlan"),
+      roles: t("permissions.feature.roles"),
     };
     return map[feature] ?? feature;
   }

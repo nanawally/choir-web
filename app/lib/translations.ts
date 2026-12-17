@@ -9,6 +9,7 @@ const translations = {
   "nav.baseFormations": { en: "Base Formations", sv: "Grunduppställningar" },
   "nav.krysslistan": { en: "Krysslistan", sv: "Krysslistan" },
   "nav.termPlan": { en: "Term Plan", sv: "Terminsplan" },
+  "nav.roles": { en: "Roles", sv: "Ansvarsposter" },
   "nav.settings": { en: "Settings", sv: "Inställningar" },
   "nav.logOut": { en: "Log out", sv: "Logga ut" },
   "nav.logIn": { en: "Log in", sv: "Logga in" },
@@ -37,6 +38,7 @@ const translations = {
   },
   "home.attendance": { en: "Attendance tracking", sv: "Närvarohantering" },
   "home.schedule": { en: "Semester schedule", sv: "Terminsschema" },
+  "home.manageRoles": { en: "Board positions and responsibilities", sv: "Styrelseposter och ansvarsområden" },
   "home.settings": { en: "Preferences and permissions", sv: "Inställningar och behörigheter" },
   "home.copySheetUrl": { en: "Copy sheet URL", sv: "Kopiera kalkylbladslänk" },
   "home.copiedSheetUrl": { en: "Copied!", sv: "Kopierad!" },
@@ -447,6 +449,15 @@ const translations = {
     sv: "Inget ark konfigurerat.",
   },
 
+  // Roles
+  "roles.title": { en: "Roles", sv: "Ansvarsposter" },
+  "roles.editList": { en: "Edit list", sv: "Redigera lista" },
+  "roles.saveChanges": { en: "Save changes", sv: "Spara ändringar" },
+  "roles.addRole": { en: "+ Add role", sv: "+ Lägg till post" },
+  "roles.addChorist": { en: "+ Add chorist", sv: "+ Lägg till korist" },
+  "roles.roleName": { en: "Role name...", sv: "Postnamn..." },
+  "roles.noRoles": { en: "No roles defined yet.", sv: "Inga poster definierade ännu." },
+
   // Songbooks
   "nav.songbooks": { en: "Songbooks", sv: "Sångböcker" },
   "home.manageSongbooks": { en: "Named song collections", sv: "Namngivna styckesamlingar" },
@@ -569,6 +580,7 @@ const translations = {
   "permissions.feature.users": { en: "Users", sv: "Användare" },
   "permissions.feature.krysslistan": { en: "Krysslistan", sv: "Krysslistan" },
   "permissions.feature.termPlan": { en: "Term plan", sv: "Terminsplanering" },
+  "permissions.feature.roles": { en: "Roles", sv: "Ansvarsposter" },
 
   // Errors
   "error.accessDenied": { en: "Access Denied", sv: "Åtkomst nekad" },

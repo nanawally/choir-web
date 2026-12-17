@@ -20,6 +20,7 @@ const NAV_ITEMS: { href: string; labelKey: TranslationKey; feature?: string }[] 
   { href: "/base-formations", labelKey: "nav.baseFormations", feature: "base_formations" },
   { href: "/krysslistan", labelKey: "nav.krysslistan", feature: "krysslistan" },
   { href: "/term-plan", labelKey: "nav.termPlan", feature: "term_plan" },
+  { href: "/roles", labelKey: "nav.roles", feature: "roles" },
   { href: "/settings", labelKey: "nav.settings" },
 ];
 
